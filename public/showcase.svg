@@ -1,0 +1,87 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A0A0A"/>
+      <stop offset="1" stop-color="#101014"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2E45F0"/>
+      <stop offset="1" stop-color="#6C7BFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Window chrome -->
+  <rect x="40" y="40" width="1200" height="640" rx="18" fill="url(#win)" stroke="#262626" stroke-width="1.5"/>
+  <rect x="40" y="40" width="1200" height="52" rx="18" fill="#0E0E12"/>
+  <rect x="40" y="74" width="1200" height="18" fill="#0E0E12"/>
+  <circle cx="74" cy="66" r="6" fill="#3A3A3A"/>
+  <circle cx="98" cy="66" r="6" fill="#3A3A3A"/>
+  <circle cx="122" cy="66" r="6" fill="#3A3A3A"/>
+  <rect x="520" y="56" width="240" height="20" rx="10" fill="#1A1A1F"/>
+  <text x="640" y="71" font-family="monospace" font-size="12" fill="#666" text-anchor="middle">coconut-realm / core.ts</text>
+
+  <!-- Sidebar -->
+  <rect x="40" y="92" width="220" height="588" fill="#0C0C10"/>
+  <rect x="64" y="124" width="120" height="10" rx="5" fill="#2A2A30"/>
+  <rect x="64" y="156" width="160" height="10" rx="5" fill="#1F1F25"/>
+  <rect x="64" y="184" width="140" height="10" rx="5" fill="#1F1F25"/>
+  <rect x="64" y="212" width="170" height="10" rx="5" fill="#1F1F25"/>
+  <rect x="56" y="244" width="188" height="26" rx="6" fill="#16161C"/>
+  <rect x="64" y="284" width="150" height="10" rx="5" fill="#1F1F25"/>
+  <rect x="64" y="312" width="120" height="10" rx="5" fill="#1F1F25"/>
+
+  <!-- Code lines -->
+  <g font-family="monospace" font-size="15">
+    <text x="300" y="140" fill="#6C7BFF">import</text>
+    <text x="372" y="140" fill="#888"> { mesh } </text>
+    <text x="470" y="140" fill="#6C7BFF">from</text>
+    <text x="520" y="140" fill="#4ADE80">"@realm/core"</text>
+
+    <text x="300" y="176" fill="#6C7BFF">export const</text>
+    <text x="430" y="176" fill="#E5E5E5"> ecosystem = mesh({</text>
+    <text x="340" y="208" fill="#888">region:</text>
+    <text x="420" y="208" fill="#4ADE80">"edge-global"</text><text x="540" y="208" fill="#555">,</text>
+    <text x="340" y="240" fill="#888">scaling:</text>
+    <text x="430" y="240" fill="#6C7BFF">"auto"</text><text x="500" y="240" fill="#555">,</text>
+    <text x="340" y="272" fill="#888">latency:</text>
+    <text x="430" y="272" fill="#FBBF24">"sub-second"</text><text x="560" y="272" fill="#555">,</text>
+    <text x="300" y="304" fill="#E5E5E5">})</text>
+  </g>
+
+  <!-- Architecture nodes -->
+  <g>
+    <rect x="320" y="360" width="180" height="80" rx="12" fill="#121218" stroke="#2A2A33"/>
+    <text x="410" y="395" font-family="monospace" font-size="13" fill="#AAA" text-anchor="middle">API Gateway</text>
+    <text x="410" y="416" font-family="monospace" font-size="11" fill="#2E45F0" text-anchor="middle">99.99% uptime</text>
+
+    <rect x="560" y="360" width="180" height="80" rx="12" fill="#121218" stroke="#2A2A33"/>
+    <text x="650" y="395" font-family="monospace" font-size="13" fill="#AAA" text-anchor="middle">Mesh Router</text>
+    <text x="650" y="416" font-family="monospace" font-size="11" fill="#4ADE80" text-anchor="middle">12ms p50</text>
+
+    <rect x="800" y="360" width="180" height="80" rx="12" fill="#121218" stroke="#2A2A33"/>
+    <text x="890" y="395" font-family="monospace" font-size="13" fill="#AAA" text-anchor="middle">Data Plane</text>
+    <text x="890" y="416" font-family="monospace" font-size="11" fill="#FBBF24" text-anchor="middle">encrypted</text>
+
+    <rect x="440" y="500" width="180" height="80" rx="12" fill="#121218" stroke="#2A2A33"/>
+    <text x="530" y="535" font-family="monospace" font-size="13" fill="#AAA" text-anchor="middle">Edge Cache</text>
+    <text x="530" y="556" font-family="monospace" font-size="11" fill="#888" text-anchor="middle">14 regions</text>
+
+    <rect x="680" y="500" width="180" height="80" rx="12" fill="#121218" stroke="#2A2A33"/>
+    <text x="770" y="535" font-family="monospace" font-size="13" fill="#AAA" text-anchor="middle">Observability</text>
+    <text x="770" y="556" font-family="monospace" font-size="11" fill="#888" text-anchor="middle">tracing on</text>
+
+    <!-- Connectors -->
+    <path d="M500 400H560" stroke="url(#line)" stroke-width="2"/>
+    <path d="M740 400H800" stroke="url(#line)" stroke-width="2"/>
+    <path d="M650 440V470H530V500" stroke="#2A2A33" stroke-width="2" fill="none"/>
+    <path d="M650 440V470H770V500" stroke="#2A2A33" stroke-width="2" fill="none"/>
+    <circle cx="500" cy="400" r="3" fill="#2E45F0"/>
+    <circle cx="740" cy="400" r="3" fill="#6C7BFF"/>
+  </g>
+
+  <!-- Status bar -->
+  <rect x="40" y="640" width="1200" height="40" fill="#0C0C10"/>
+  <circle cx="74" cy="660" r="4" fill="#4ADE80"/>
+  <text x="90" y="665" font-family="monospace" font-size="12" fill="#888">build: passing</text>
+  <text x="1180" y="665" font-family="monospace" font-size="12" fill="#2E45F0" text-anchor="end">deploy ✓</text>
+</svg>
